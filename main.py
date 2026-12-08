@@ -22,6 +22,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Guard: the entry must stay exactly one sentence on one line.
+    # (A stray newline or a second sentence would break the brief.)
+    assert "\n" not in SENTENCE and SENTENCE.strip().endswith(".")
     os.makedirs("/output", exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(SENTENCE + "\n")
